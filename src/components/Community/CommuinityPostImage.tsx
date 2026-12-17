@@ -3,12 +3,13 @@ import { useState } from "react";
 import { Skeleton } from "~/components/ui/skeleton";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogTrigger,
   DialogTitle,
 } from "~/components/ui/dialog";
 // icons
-import { ImageIcon, ZoomIn } from "lucide-react";
+import { ImageIcon, X, ZoomIn } from "lucide-react";
 // helpers
 import { cn } from "~/lib/utils";
 
@@ -47,19 +48,26 @@ const PostImage = ({ src, title }: { src: string; title: string }) => {
 
       {/* 2. 확대된 이미지 내용 */}
       <DialogContent
-        // max-w-none을 추가하여 기본 너비 제약을 명시적으로 제거합니다.
-        className="max-w-none w-screen h-screen p-0 border-none bg-transparent shadow-none flex items-center justify-center outline-none"
+        // 이미지 크기에 맞춰 내용을 줄여 이미지 바깥을 탭하면 오버레이로 닫히도록 합니다.
+        className="max-w-[90vw] sm:max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none outline-none"
         showCloseButton={false}
         aria-describedby={title}
       >
         <DialogTitle className="sr-only">{title} Zoomed-in</DialogTitle>
 
-        <img
-          src={src}
-          alt={title}
-          // w-full 또는 w-auto와 함께 h-full을 사용하여 화면을 꽉 채우도록 유도합니다.
-          className="w-auto h-auto max-w-[80vw] max-h-[75vh] bg-white object-contain rounded-lg shadow-2xl"
-        />
+        <div className="relative">
+          <img
+            src={src}
+            alt={title}
+            className="w-auto h-auto max-w-[90vw] max-h-[80vh] bg-white object-contain rounded-lg shadow-2xl"
+          />
+          <DialogClose
+            aria-label="Close"
+            className="absolute top-2 right-2 rounded-full bg-background/90 text-foreground border border-border p-1.5 shadow-md hover:bg-background transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+          >
+            <X className="h-4 w-4" />
+          </DialogClose>
+        </div>
       </DialogContent>
     </Dialog>
   );
