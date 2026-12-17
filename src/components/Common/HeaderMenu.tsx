@@ -99,7 +99,7 @@ export function HeaderMenu() {
       <PopoverTrigger asChild>
         <div className="fixed md:top-3 top-2 md:right-8 right-4 w-10 h-10 z-50">
           <Avatar
-            className={cn("w-10 h-10 cursor-pointer border border-gray-200")}
+            className={cn("w-10 h-10 cursor-pointer border border-border")}
           >
             {currentUser?.photoURL && (
               <AvatarImage
@@ -109,7 +109,7 @@ export function HeaderMenu() {
               />
             )}
 
-            <AvatarFallback className="bg-black text-white select-none">
+            <AvatarFallback className="bg-primary text-primary-foreground select-none">
               <span>
                 {currentUser?.name
                   ? currentUser?.name.charAt(0).toUpperCase()
@@ -159,7 +159,7 @@ export function HeaderMenu() {
               <Languages />
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-full bg-black/50" align="end">
+          <PopoverContent className="w-full bg-popover" align="end">
             <LanguageSwitcher />
           </PopoverContent>
         </Popover>

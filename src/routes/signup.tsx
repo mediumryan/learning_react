@@ -56,7 +56,7 @@ const SignUp = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    <div className="min-h-screen flex items-center justify-center bg-muted/40">
       <Card className="p-8 w-full max-w-sm shadow-lg">
         <h1 className="text-2xl font-bold mb-6 text-center">Sign Up</h1>
         <form onSubmit={handleSignUp} className="space-y-4">
@@ -97,7 +97,7 @@ const SignUp = () => {
               className="mt-1"
             />
           </div>
-          <Label className="text-red-400 text-xs">
+          <Label className="text-destructive text-xs">
             *必ず実在するメールアドレスを入力してください。
           </Label>
           <div>
@@ -113,7 +113,7 @@ const SignUp = () => {
             />
           </div>
 
-          {error && <p className="text-red-500 text-sm">{error}</p>}
+          {error && <p className="text-destructive text-sm">{error}</p>}
 
           <Button type="submit" className="w-full mt-4">
             Submit

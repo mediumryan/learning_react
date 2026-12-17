@@ -49,7 +49,7 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    <div className="min-h-screen flex items-center justify-center bg-muted/40">
       <Card className="p-8 w-full max-w-sm shadow-lg">
         <h2 className={H2_STYLE + " mb-6 text-center"}>
           {t("login.login_label")}
@@ -79,7 +79,7 @@ const Login = () => {
               className="mt-1"
             />
           </div>
-          {error && <p className="text-red-500 text-sm">{error}</p>}
+          {error && <p className="text-destructive text-sm">{error}</p>}
           <ButtonGroup className="w-full mt-6 flex justify-end">
             <Button type="button" onClick={handleClickSignUp}>
               {t("login.sign_up_label")}
