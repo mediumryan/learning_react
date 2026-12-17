@@ -38,7 +38,7 @@ export default function SettingsPage() {
 
   const nextGradeColor =
     gradeInfo.nextGrade === "Max"
-      ? "text-black"
+      ? "text-foreground"
       : getGradeInfo(gradeInfo.nextGrade).color;
 
 
@@ -61,10 +61,10 @@ export default function SettingsPage() {
   };
 
   return (
-    <main className="p-8 flex flex-col justify-center items-center gap-2">
+    <main className="min-h-screen w-full bg-muted/40 p-8 flex flex-col justify-center items-center gap-2">
       {/* 타이틀 */}
       <h1 className={`${H1_STYLE}` + " flex items-center gap-3 tracking-wide"}>
-        <Settings id="react-icon" className="text-blue-600" />
+        <Settings id="react-icon" className="text-primary" />
         <span>My Info</span>
       </h1>
 
@@ -73,7 +73,7 @@ export default function SettingsPage() {
       <Card className="relative w-full max-w-sm p-6 mt-20">
         <div className="flex items-center gap-4">
           <Avatar
-            className={cn("w-10 h-10 cursor-default border border-gray-200")}
+            className={cn("w-10 h-10 cursor-default border border-border")}
           >
             {currentUser?.photoURL && (
               <AvatarImage
@@ -83,7 +83,7 @@ export default function SettingsPage() {
               />
             )}
 
-            <AvatarFallback className="bg-black text-white select-none">
+            <AvatarFallback className="bg-primary text-primary-foreground select-none">
               <span>
                 {currentUser?.name
                   ? currentUser?.name.charAt(0).toUpperCase()
@@ -97,16 +97,16 @@ export default function SettingsPage() {
         </div>
         {/* email */}
         <div className={LABEL_WRAPPER_STYLE}>
-          <Label className="text-lg italic text-blue-500">Email</Label>
+          <Label className="text-lg italic text-muted-foreground">Email</Label>
           <Label className="">{currentUser?.email}</Label>
         </div>
         {/* course */}
         <div className={LABEL_WRAPPER_STYLE}>
-          <Label className="text-lg italic text-blue-500">Course</Label>
+          <Label className="text-lg italic text-muted-foreground">Course</Label>
           <Label className="">{currentUser?.course}</Label>
         </div>
         <div className={LABEL_WRAPPER_STYLE}>
-          <Label className="text-lg italic text-blue-500">Grade</Label>
+          <Label className="text-lg italic text-muted-foreground">Grade</Label>
           <div className="flex flex-col items-end">
             <Label className={gradeInfo.color}>{currentUser?.grade}</Label>
             <Label className="text-xs">
@@ -123,7 +123,7 @@ export default function SettingsPage() {
               currentUser?.exp || 0,
             )}
           />
-          <span className="flex-1 text-xs text-slate-400 text-right">
+          <span className="flex-1 text-xs text-muted-foreground text-right">
             {currentUser?.exp} / {gradeInfo.maxExp}
           </span>
         </div>

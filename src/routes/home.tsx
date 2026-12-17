@@ -29,10 +29,10 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="md:p-8 p-4 px-12 h-screen flex flex-col justify-between items-center gap-2">
+    <main className="md:p-8 p-4 px-12 h-screen flex flex-col justify-between items-center gap-2 bg-muted/40">
       {/* 메인화면 - 헤더 */}
       <h1 className={`${H1_STYLE}` + " flex items-center gap-3 tracking-wide"}>
-        <FaReact id="react-icon" className="text-blue-600 animate-spin" />
+        <FaReact id="react-icon" className="text-blue-600 dark:text-blue-400 animate-spin" />
         <span>React Learning</span>
       </h1>
 

@@ -72,7 +72,7 @@ export default function ContentsPage() {
 
         <SidebarInset className="flex flex-1 flex-col">
           <div id="contentScroll" className="flex-1 max-h-screen">
-            <header className="sticky top-0 flex h-16 shrink-0 items-center justify-between gap-2 border-b px-4 z-10 bg-white">
+            <header className="sticky top-0 flex h-16 shrink-0 items-center justify-between gap-2 border-b px-4 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
               <div className="flex items-center gap-2">
                 <SidebarTrigger />
                 <div className="font-semibold">{headerTitle}</div>
