@@ -61,7 +61,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <main className="min-h-screen w-full bg-muted/40 p-8 flex flex-col justify-center items-center gap-2">
+    <div className="min-h-screen w-full bg-muted/40 px-8 pb-8 pt-14 md:pt-10 flex flex-col justify-center items-center gap-2">
       {/* 타이틀 */}
       <h1 className={`${H1_STYLE}` + " flex items-center gap-3 tracking-wide"}>
         <Settings id="react-icon" className="text-primary" />
@@ -70,7 +70,7 @@ export default function SettingsPage() {
 
       <Separator className={SEPERATOR_STYLE} />
 
-      <Card className="relative w-full max-w-sm p-6 mt-20">
+      <Card className="relative w-full max-w-sm p-6 mt-6">
         <div className="flex items-center gap-4">
           <Avatar
             className={cn("w-10 h-10 cursor-default border border-border")}
@@ -169,6 +169,6 @@ export default function SettingsPage() {
                   onConfirm={resetLearningInfo}
                 />
       </div>
-    </main>
+    </div>
   );
 }

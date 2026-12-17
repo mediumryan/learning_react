@@ -71,8 +71,8 @@ export default function ContentsPage() {
         <AppSidebar />
 
         <SidebarInset className="flex flex-1 flex-col">
-          <div id="contentScroll" className="flex-1 max-h-screen">
-            <header className="sticky top-0 flex h-16 shrink-0 items-center justify-between gap-2 border-b px-4 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+          <div id="contentScroll" className="flex-1 flex flex-col min-h-0 overflow-hidden">
+            <header className="sticky top-0 flex h-16 shrink-0 items-center justify-between gap-2 border-b pl-4 pr-16 md:pr-20 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
               <div className="flex items-center gap-2">
                 <SidebarTrigger />
                 <div className="font-semibold">{headerTitle}</div>
@@ -83,7 +83,7 @@ export default function ContentsPage() {
               </Button> */}
             </header>
 
-            <ScrollArea>
+            <ScrollArea className="flex-1 min-h-0">
               <div className="h-full flex flex-col gap-4 items-center justify-center mx-auto max-w-4xl md:p-10 p-4">
                 <Contents lectureId={lectureId} />
                 <ContentFooter currentLecture={currentLecture} />

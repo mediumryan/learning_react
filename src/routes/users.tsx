@@ -100,7 +100,7 @@ export default function UsersPage() {
 
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6">
-      <div className="flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
+      <div className="flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between pr-14 md:pr-16">
         <h1 className="text-2xl font-bold">{t("users.users_title")}</h1>
 
         <div className="flex gap-2 w-full sm:w-auto">

@@ -16,7 +16,6 @@ import { useAtom, useAtomValue } from "jotai";
 import { authLoadingAtom, currentUserAtom } from "~/data/userData";
 // components
 import { HeaderMenu } from "~/components/Common/HeaderMenu";
-import { CommonFooter } from "~/components/Common/CommonFooter";
 import Layout from "~/layout";
 import { BackgroundSpinner } from "./components/Common/BackgroundSpinner";
 // firebase
@@ -68,7 +67,6 @@ function App() {
             {/* 3. 그 외 (404 등) 공통 경로 */}
             <Route path="*" element={<NotFound />} />
           </Routes>
-          <CommonFooter />
         </div>
       </Layout>
     </QueryClientProvider>
