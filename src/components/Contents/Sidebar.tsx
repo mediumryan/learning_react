@@ -132,7 +132,7 @@ export function AppSidebar() {
                   <SidebarMenuItem
                     key={content.id}
                     ref={lectureId === content.id ? sideBarItemRef : null}
-                    className="content-sidebar px-2"
+                    className="px-2"
                     onClick={handleMenuItemClick}
                   >
                     <Link

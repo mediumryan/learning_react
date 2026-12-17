@@ -29,7 +29,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="md:p-8 p-4 px-12 h-screen flex flex-col justify-between items-center gap-2 bg-muted/40">
+    <div className="px-4 md:px-8 pt-14 md:pt-8 pb-4 md:pb-8 min-h-screen flex flex-col justify-between items-center gap-2 bg-muted/40">
       {/* 메인화면 - 헤더 */}
       <h1 className={`${H1_STYLE}` + " flex items-center gap-3 tracking-wide"}>
         <FaReact id="react-icon" className="text-blue-600 dark:text-blue-400 animate-spin" />
@@ -57,6 +57,6 @@ export default function Home() {
 
       {/* 메인화면 - 버튼그룹 */}
       <HomeBottom />
-    </main>
+    </div>
   );
 }

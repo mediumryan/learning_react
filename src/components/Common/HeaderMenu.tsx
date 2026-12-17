@@ -119,7 +119,10 @@ export function HeaderMenu() {
           </Avatar>
         </div>
       </PopoverTrigger>
-      <PopoverContent className="flex flex-col gap-4 items-center justify-center w-16">
+      <PopoverContent
+        align="end"
+        className="flex flex-col gap-4 items-center justify-center w-24 md:w-32"
+      >
         {/* 홈 메뉴 버튼 */}
         <Link to="/" onClick={closeMenu}>
           <Button variant={nowIAm === "home" ? "default" : "ghost"}>
@@ -188,7 +191,7 @@ export function HeaderMenu() {
           <img
             src={gradeInfo.badge}
             alt="user medal"
-            className="absolute md:min-w-40 min-w-30 md:h-20 h-15 md:-bottom-20 -bottom-15"
+            className="w-full h-auto object-contain select-none pointer-events-none"
           />
         )}
       </PopoverContent>

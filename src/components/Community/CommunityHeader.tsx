@@ -24,7 +24,7 @@ export const CommunityHeader = ({
   const { t } = useTranslation();
 
   return (
-    <div className="flex justify-between items-center">
+    <div className="flex justify-between items-center pr-14 md:pr-16">
       <ButtonGroup className="gap-0.5">
         <Button
           onClick={() => setPostOrder("new")}

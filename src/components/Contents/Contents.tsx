@@ -249,7 +249,7 @@ export default function Contents({ lectureId }: ContentsProps) {
   return (
     <Card
       id="content-scroll-inner"
-      className="p-4 md:p-8 mb-8 z-0 w-full bg-gray-950/5 shadow-2xl overflow-hidden"
+      className="markdown-body p-4 md:p-8 mb-8 z-0 w-full bg-gray-950/5 shadow-2xl overflow-hidden"
     >
       {renderContent()}
     </Card>
