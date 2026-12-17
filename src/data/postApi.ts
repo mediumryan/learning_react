@@ -27,28 +27,32 @@ export const getPosts = async (
   const postsCollection = collection(firestore, 'posts');
   const q = query(postsCollection, orderBy('createdAt', 'desc'));
   const querySnapshot = await getDocs(q);
-  const posts: PostType[] = [];
 
-  for (const docSnap of querySnapshot.docs) {
-    const data = docSnap.data();
+  // 게시물별 likes 서브컬렉션 조회를 병렬로 처리
+  const posts = await Promise.all(
+    querySnapshot.docs.map(async (docSnap) => {
+      const data = docSnap.data();
 
-    // likes 서브컬렉션에서 좋아요한 사용자 ID 확인
-    const likesSnapshot = await getDocs(collection(docSnap.ref, 'likes'));
-    const likedUserIds = likesSnapshot.docs.map((likeDoc) => likeDoc.id);
+      // likes 서브컬렉션에서 좋아요한 사용자 ID 확인
+      const likesSnapshot = await getDocs(collection(docSnap.ref, 'likes'));
+      const likedUserIds = likesSnapshot.docs.map((likeDoc) => likeDoc.id);
 
-    posts.push({
-      id: docSnap.id,
-      title: data.title,
-      content: data.content,
-      projectLink: data.projectLink,
-      imageUrl: data.imageUrl,
-      likeCount: data.likeCount || likedUserIds.length,
-      name: data.name,
-      createdAt: data.createdAt.toDate(),
-      isLiked: currentUserId ? likedUserIds.includes(currentUserId) : false,
-      userId: data.userId,
-    });
-  }
+      const post: PostType = {
+        id: docSnap.id,
+        title: data.title,
+        content: data.content,
+        projectLink: data.projectLink,
+        imageUrl: data.imageUrl,
+        likeCount: data.likeCount || likedUserIds.length,
+        name: data.name,
+        createdAt: data.createdAt.toDate(),
+        isLiked: currentUserId ? likedUserIds.includes(currentUserId) : false,
+        userId: data.userId,
+      };
+
+      return post;
+    }),
+  );
 
   if (postOrder === 'new') {
     posts.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
