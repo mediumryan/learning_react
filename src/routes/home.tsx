@@ -9,7 +9,7 @@ import HomeSelectCourse from "~/components/Home/HomeSelectCourse";
 import HomeNotice from "~/components/Home/HomeNotice";
 import HomeBottom from "~/components/Home/HomeBottom";
 // icons
-import { FaReact } from "react-icons/fa";
+import { Globe } from "lucide-react";
 // styles
 import { H1_STYLE, H3_STYLE } from "~/style/commonStyle";
 import { SEPERATOR_STYLE } from "~/style/homeStyle";
@@ -32,8 +32,8 @@ export default function Home() {
     <div className="px-4 md:px-8 pt-14 md:pt-8 pb-4 md:pb-8 min-h-screen flex flex-col justify-between items-center gap-2 bg-muted/40">
       {/* 메인화면 - 헤더 */}
       <h1 className={`${H1_STYLE}` + " flex items-center gap-3 tracking-wide"}>
-        <FaReact id="react-icon" className="text-blue-600 dark:text-blue-400 animate-spin" />
-        <span>React Learning</span>
+        <Globe className="w-8 h-8 md:w-10 md:h-10 text-blue-600 dark:text-blue-400" />
+        <span>Web Learning</span>
       </h1>
 
       <Separator className={SEPERATOR_STYLE} />

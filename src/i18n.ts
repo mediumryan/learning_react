@@ -140,8 +140,8 @@ const resources = {
         sign_up_label: "회원가입",
       },
       course: {
-        Beginner: "Beginner - 초심자 코스",
-        Intermediate: "Intermediate - 중급자 코스（준비중）",
+        Beginner: "Beginner - Web Basic (HTML / CSS / JS)",
+        Intermediate: "Intermediate - React",
         Advanced: "Advanced - 상급자 코스（준비중）",
       },
     },
@@ -182,7 +182,7 @@ const resources = {
       },
       home_message: {
         welcome: "ようこそ！",
-        go_to_lecture: "React学習へ",
+        go_to_lecture: "学習を始める",
         go_to_community: "コミュニティ",
         change_course: "コース変更",
         change_course_1 : "コースを",
@@ -288,8 +288,8 @@ const resources = {
         sign_up_label: "サインアップ",
       },
       course: {
-        Beginner: "Beginner - 初心者コース",
-        Intermediate: "Intermediate - 中級者コース（準備中）",
+        Beginner: "Beginner - Web Basic (HTML / CSS / JS)",
+        Intermediate: "Intermediate - React",
         Advanced: "Advanced - 上級者コース（準備中）",
       },
     },

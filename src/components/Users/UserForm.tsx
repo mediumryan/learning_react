@@ -102,7 +102,7 @@ function UserForm({ user, onSave, setOpen }: UserFormProps) {
             onChange={(e) => setCourse(e.target.value as Course)}
           >
             <option value="Beginner">Beginner</option>
-            <option value="Intermediate" disabled>
+            <option value="Intermediate">
               Intermediate
             </option>
             <option value="Advanced" disabled>

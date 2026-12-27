@@ -51,12 +51,12 @@ export default function HomeSelectCourse() {
   return (
     <div className="flex flex-col items-center gap-4">
       <ButtonGroup orientation="vertical" className="gap-1">
-        {courseOptions.map((course, index) => (
+        {courseOptions.map((course) => (
           <Button
             key={course}
             variant={selectedCourse === course ? "default" : "outline"}
             onClick={() => setSelectedCourse(course)}
-            disabled={index === 1 || index === 2}
+            disabled={course === "Advanced"}
           >
             {course === "Beginner"
               ? t("course.Beginner")

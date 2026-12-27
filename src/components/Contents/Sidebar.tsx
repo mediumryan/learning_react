@@ -7,7 +7,7 @@ import { useAtomValue } from "jotai";
 import { currentUserAtom } from "~/data/userData";
 import { contentsAtom } from "~/data/contentData";
 // icons
-import { BookOpen, CheckCircle2, Clock } from "lucide-react";
+import { BookOpen, CheckCircle2, Clock, Globe } from "lucide-react";
 import { FaReact } from "react-icons/fa";
 // shadcn/ui
 import {
@@ -55,8 +55,13 @@ export function AppSidebar() {
 
   useEffect(() => {
     const contentLength = contents?.length || 0;
-    if (!currentUser || !contents) return;
-    const completedCount = currentUser.contentStatus.size || 0;
+    if (!currentUser || !contents || contentLength === 0) {
+      setProgress(0);
+      return;
+    }
+    const completedCount = contents.filter((item) =>
+      currentUser.contentStatus.has(item.id),
+    ).length;
     const calculatedProgress = Math.floor(
       (completedCount / contentLength) * 100,
     );
@@ -78,8 +83,18 @@ export function AppSidebar() {
       <SidebarHeader className="p-4">
         <Link to="/">
           <h2 className="flex items-center gap-3 text-xl font-bold tracking-tight">
-            <FaReact id="react-icon" className="text-blue-600 animate-spin" />
-            <span>{currentUser?.course} Class</span>
+            {currentUser?.course === "Intermediate" ? (
+              <FaReact id="react-icon" className="text-blue-600 animate-spin" />
+            ) : (
+              <Globe className="w-5 h-5 text-blue-600" />
+            )}
+            <span>
+              {currentUser?.course === "Beginner"
+                ? "Web Basic"
+                : currentUser?.course === "Intermediate"
+                  ? "React Class"
+                  : `${currentUser?.course ?? "Beginner"} Class`}
+            </span>
           </h2>
         </Link>
         <div className="flex items-center gap-2">
@@ -106,7 +121,7 @@ export function AppSidebar() {
                 <div className="flex flex-col text-blue-400 font-bold">
                   <span>{`${section[0].section < 10 ? `Section ${section[0].section}` : `Bonus Section`}`}</span>
                   <span className="text-sm text-gray-400 italic">
-                    {mappingTitlebySection(section[0].section)}
+                    {mappingTitlebySection(section[0].section, currentUser?.course)}
                   </span>
                 </div>
 

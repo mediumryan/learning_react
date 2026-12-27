@@ -160,7 +160,7 @@ export const SettingsEditForm = ({ setShowForm }: SettingsEditFormProps) => {
           onChange={(e) => setCourse(e.target.value as Course)}
         >
           <option value="Beginner">{t("course.Beginner")}</option>
-          <option value="Intermediate" disabled>
+          <option value="Intermediate">
             {t("course.Intermediate")}
           </option>
           <option value="Advanced" disabled>

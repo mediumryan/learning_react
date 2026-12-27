@@ -1,5 +1,5 @@
 import type { Content } from "~/data/contentData";
-import type { Grade, User } from "~/data/userData";
+import type { Course, Grade, User } from "~/data/userData";
 import type { PostType } from "~/data/postData";
 import { deleteObject, ref } from "firebase/storage";
 import { storage } from "~/lib/firebase";
@@ -58,7 +58,25 @@ export const getPreviousContentId = (
   return null;
 };
 
-export const mappingTitlebySection = (section: number) => {
+export const mappingTitlebySection = (
+  section: number,
+  course: Course = "Intermediate",
+) => {
+  if (course === "Beginner") {
+    switch (section) {
+      case 1:
+        return "Web & HTML Basics";
+      case 2:
+        return "CSS Basics & Layout";
+      case 3:
+        return "JavaScript Basics";
+      case 4:
+        return "DOM & Events";
+      default:
+        return "";
+    }
+  }
+
   switch (section) {
     case 1:
       return "What is React?";
